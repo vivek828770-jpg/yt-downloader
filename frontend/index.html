@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Downloader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWix+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkR4j8R2R7u5xgV4g7YwYJY7N6M5S7a8hQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="app">
+      <nav class="top-nav glass">
+        <a class="brand" href="#">
+          <i class="fa-brands fa-youtube"></i>
+          <span>YT Media Studio</span>
+        </a>
+        <div class="nav-links">
+          <a href="#downloader">Downloader</a>
+          <a href="#features">Features</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </nav>
+
+      <header class="hero-card glass reveal">
+        <div class="hero-headline">
+          <span class="badge">
+            <i class="fa-solid fa-shield-halved"></i> Fast, simple, and clean
+          </span>
+          <h1><i class="fa-brands fa-youtube"></i> YT Media Studio</h1>
+          <p class="hero-subtitle">
+            Convert YouTube videos into high-quality MP4 or MP3 in seconds.
+            Built for creators, students, and everyday users.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <article class="stat glass-soft">
+            <h3><span class="counter" data-target="4">0</span> Formats</h3>
+            <p>360p, 720p, 1080p, and MP3</p>
+          </article>
+          <article class="stat glass-soft">
+            <h3><span class="counter" data-target="1">0</span>-Click Flow</h3>
+            <p>Paste, fetch, and download instantly</p>
+          </article>
+          <article class="stat glass-soft">
+            <h3><span class="counter" data-target="100">0</span>% Responsive</h3>
+            <p>Fully responsive professional UI</p>
+          </article>
+        </div>
+      </header>
+
+      <section class="search-card glass reveal" id="downloader">
+        <h2>Paste your YouTube URL</h2>
+        <p class="section-text">
+          Supports regular videos, Shorts, and shared links from YouTube.
+        </p>
+        <div class="input-wrap">
+          <i class="fa-solid fa-link"></i>
+          <input
+            type="url"
+            id="urlInput"
+            placeholder="https://www.youtube.com/watch?v=..."
+            autocomplete="off"
+          />
+        </div>
+        <button id="fetchBtn" class="btn primary">
+          <i class="fa-solid fa-magnifying-glass"></i> Fetch Video
+        </button>
+      </section>
+
+      <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <span>Fetching video details...</span>
+      </div>
+
+      <div id="errorMessage" class="error-box hidden"></div>
+
+      <section id="videoCard" class="video-card glass hidden reveal">
+        <img id="videoThumbnail" alt="Video thumbnail" />
+
+        <div class="video-info">
+          <h2 id="videoTitle"></h2>
+          <p>
+            <i class="fa-solid fa-user"></i>
+            <span id="videoAuthor"></span>
+          </p>
+          <p>
+            <i class="fa-solid fa-eye"></i>
+            <span id="videoViews"></span>
+          </p>
+          <p>
+            <i class="fa-solid fa-clock"></i>
+            <span id="videoDuration"></span>
+          </p>
+        </div>
+
+        <div class="downloads">
+          <h3>Download Options</h3>
+          <div class="download-grid">
+            <button class="btn accent" data-quality="360" data-format="mp4">
+              <i class="fa-solid fa-film"></i> 360p MP4
+            </button>
+            <button class="btn accent" data-quality="720" data-format="mp4">
+              <i class="fa-solid fa-film"></i> 720p MP4
+            </button>
+            <button class="btn accent" data-quality="1080" data-format="mp4">
+              <i class="fa-solid fa-film"></i> 1080p MP4
+            </button>
+            <button class="btn audio" data-quality="high" data-format="mp3">
+              <i class="fa-solid fa-music"></i> MP3 Audio
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-grid reveal" id="features">
+        <article class="glass info-card">
+          <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Why choose this?</h3>
+          <p>
+            Clean interface, clear download options, and a focused workflow that
+            saves you time when grabbing content for offline use.
+          </p>
+        </article>
+        <article class="glass info-card">
+          <h3><i class="fa-solid fa-list-check"></i> How it works</h3>
+          <ol>
+            <li>Paste your YouTube link.</li>
+            <li>Click Fetch Video to load details.</li>
+            <li>Choose quality or audio format.</li>
+            <li>Download directly in your browser.</li>
+          </ol>
+        </article>
+        <article class="glass info-card">
+          <h3><i class="fa-solid fa-circle-info"></i> Quick notes</h3>
+          <p>
+            Some videos may limit specific qualities depending on availability.
+            If one option fails, try another quality or MP3.
+          </p>
+        </article>
+      </section>
+
+      <section class="glass testimonials reveal">
+        <h2>What users love</h2>
+        <div class="testimonial-grid">
+          <article class="quote-card">
+            <p>
+              "The cleanest YouTube downloader UI I have used. Very fast and
+              easy for daily use."
+            </p>
+            <h4>- Alex, Content Creator</h4>
+          </article>
+          <article class="quote-card">
+            <p>
+              "Perfect for downloading study videos and audio lectures with
+              just a few clicks."
+            </p>
+            <h4>- Riya, Student</h4>
+          </article>
+          <article class="quote-card">
+            <p>
+              "Looks professional and works smoothly on both laptop and phone."
+            </p>
+            <h4>- Omar, Freelancer</h4>
+          </article>
+        </div>
+      </section>
+
+      <section class="glass faq reveal" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <button class="faq-question" type="button">
+              <span>Does this support YouTube Shorts links?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes. You can paste normal YouTube links, Shorts URLs, and share
+                links directly into the input field.
+              </p>
+            </div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" type="button">
+              <span>Why do some quality options fail?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                YouTube may not provide every quality for each video. If one
+                option fails, try another MP4 quality or MP3.
+              </p>
+            </div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" type="button">
+              <span>Can I use this on mobile devices?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Absolutely. The interface is responsive and optimized for
+                smaller screens.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="glass cta reveal">
+        <h2>Ready to download your next video?</h2>
+        <p>Paste a link above and start in seconds with HD video and audio options.</p>
+        <a href="#downloader" class="btn primary cta-btn">
+          <i class="fa-solid fa-arrow-up"></i> Go To Downloader
+        </a>
+      </section>
+
+      <footer class="site-footer">
+        <p>YT Media Studio - Professional YouTube Downloader Experience</p>
+      </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

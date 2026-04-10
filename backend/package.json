@@ -1,0 +1,17 @@
+{
+  "name": "yt-downloader-backend",
+  "version": "1.0.0",
+  "description": "Full-stack YouTube downloader backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@distube/ytdl-core": "^4.16.12",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "yt-dlp-wrap": "^2.3.12",
+    "ytdl-core": "^4.11.5"
+  }
+}
